@@ -1,0 +1,40 @@
+{
+  "skills": [
+    {
+      "name": "goal-loop",
+      "version": "1",
+      "files": ["SKILL.md"]
+    },
+    {
+      "name": "improve-seo",
+      "version": "1",
+      "files": [
+        "SKILL.md",
+        "references/google-search-central.md",
+        "references/core-web-vitals.md",
+        "references/structured-data.md",
+        "references/lighthouse-tools.md"
+      ]
+    },
+    {
+      "name": "improve-a11y",
+      "version": "1",
+      "files": [
+        "SKILL.md",
+        "references/wcag-22.md",
+        "references/common-issues.md",
+        "references/a11y-tools.md"
+      ]
+    },
+    {
+      "name": "teach-me",
+      "version": "1",
+      "files": [
+        "SKILL.md",
+        "references/reliable-sources.md",
+        "references/lesson-structure.md",
+        "references/saving-rules.md"
+      ]
+    }
+  ]
+}

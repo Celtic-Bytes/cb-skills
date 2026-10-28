@@ -1,38 +1,60 @@
 # cb-skills
 
-Paquete de [Agent Skills](https://opencode.ai/v2/docs/skills/) para OpenCode V2 (y compatible con otros clientes que soportan `SKILL.md`, como VS Code/Copilot).
+A package of portable Agent Skills. Each skill is a folder with a `SKILL.md` that works with any client that supports the format — OpenCode, VS Code/Copilot, and others.
 
-Licencia: [MIT](LICENSE).
+License: [MIT](LICENSE).
 
-## Estructura
+## Skills
+
+| Skill | What it does |
+| --- | --- |
+| `goal-loop` | Iteratively solve programming tasks with a plan–implement–verify loop. |
+| `improve-seo` | Audit and improve the SEO of a site, component, or project, grounded in Google Search Central and Core Web Vitals. |
+| `improve-a11y` | Audit and improve accessibility against WCAG 2.2, using Lighthouse and axe-core. |
+| `teach-me` | Teach any topic from reliable sources as a short, didactic lesson, with a rule for saving it to Markdown. |
+| `pr-message` | Write a pull request title and body from the changes on the current branch. |
+| `make-prototype` | Build a throwaway clickable prototype of an app's screens: plain HTML/CSS/JS, no build step. |
+
+## Structure
 
 ```
 cb-skills/
+├── AGENTS.md              ← rules for agents working in this repository
 ├── LICENSE
 ├── README.md
-└── skills/                ← raíz del paquete (fuente local + base del catálogo HTTP)
-    ├── index.json         ← catálogo HTTP
+└── skills/                ← package root (local source + base of the HTTP catalog)
+    ├── index.json         ← HTTP catalog (used by OpenCode)
     ├── goal-loop/
     │   └── SKILL.md
     ├── improve-seo/
     │   ├── SKILL.md
-    │   └── references/    ← guías de Google Search Central, Core Web Vitals,
-    │                         structured data y herramientas de auditoría
+    │   └── references/    ← Google Search Central, Core Web Vitals, structured
+    │                         data, and audit tooling guides
     ├── improve-a11y/
     │   ├── SKILL.md
-    │   └── references/    ← WCAG 2.2, fixes comunes y herramientas (Lighthouse,
-    │                         axe-core) con checklist manual
-    └── teach-me/
+    │   └── references/    ← WCAG 2.2, common fixes, and tools (Lighthouse,
+    │                         axe-core) with a manual checklist
+    ├── teach-me/
+    │   ├── SKILL.md
+    │   └── references/    ← reliable-source hierarchy, didactic lesson
+    │                         structure, and Markdown saving rules
+    ├── pr-message/
+    │   ├── SKILL.md
+    │   └── references/    ← reviewer message template and git commands to
+    │                         gather the branch changes
+    └── make-prototype/
         ├── SKILL.md
-        └── references/    ← jerarquía de fuentes fiables, estructura didáctica
-                              de lecciones y reglas de guardado en Markdown
+        └── references/    ← recommended stack (HTML/CSS/JS, Tailwind CDN, React CDN)
+                              and screen patterns, sample data, and states
 ```
 
-Cada skill es una carpeta con un `SKILL.md`. Las rutas dentro del skill son relativas a su carpeta. El ID de un skill lo determina la ruta (p. ej. `skills/goal-loop/SKILL.md` → ID `goal-loop`), no el frontmatter.
+Each skill is a folder with a `SKILL.md`. Paths inside a skill are relative to its folder. A skill's ID is determined by the path (for example `skills/goal-loop/SKILL.md` → ID `goal-loop`), not by the frontmatter.
 
-## Uso local (OpenCode)
+## Usage
 
-Añade la raíz `skills/` como fuente en cualquier `opencode.json` / `opencode.jsonc`:
+### OpenCode
+
+Add the `skills/` root as a source in any `opencode.json` / `opencode.jsonc`:
 
 ```jsonc
 {
@@ -41,23 +63,25 @@ Añade la raíz `skills/` como fuente en cualquier `opencode.json` / `opencode.j
 }
 ```
 
-Los cambios de config se recargan en caliente; no hace falta reiniciar.
+Config changes are reloaded on the fly; no restart is needed.
 
-## Publicar como catálogo HTTP
+An HTTP catalog is also supported: a base URL with an `index.json` file (here, `skills/index.json`). For each entry, OpenCode downloads the files from `<base-url>/<name>/<file>`. When a skill's files change, increment its `version` so the cache refreshes.
 
-Un catálogo es una URL base con `index.json` (en `skills/index.json`). Para cada entrada, OpenCode descarga los archivos de `<base-url>/<nombre>/<archivo>`. Al modificar archivos de un skill, incrementa su `version` para que se refresque la caché.
-
-Para servirlo, por ejemplo:
+To serve it, for example:
 
 ```sh
 cd skills && python3 -m http.server 8080
 ```
 
-y consumir con `"skills": ["http://<host>:8080/"]`.
+and consume it with `"skills": ["http://<host>:8080/"]`.
 
-## Agregar un skill nuevo
+### Other clients
 
-1. Crea `skills/<nombre>/SKILL.md` con ID kebab-case (1–64 caracteres, igual que la carpeta).
-2. Escribe frontmatter con `description` (sin ella, el skill no se anuncia al modelo).
-3. Añade la entrada en `skills/index.json` con `version: "1"`.
-4. A partir de la segunda modificación de un skill, incrementa su `version`.
+Copy or link the `skills/` folder — or a single skill folder — to the location where the client looks for skills (its user or project skills directory, depending on the client). Each folder contains everything the skill needs: the `SKILL.md` and its `references/`.
+
+## Adding a new skill
+
+1. Create `skills/<name>/SKILL.md` with a kebab-case ID (1–64 characters, matching the folder).
+2. Write frontmatter with a `description` (without it, the skill is not advertised to the model).
+3. Add the entry in `skills/index.json` with `version: "0.1.0"` (semver, no `v` prefix).
+4. From the second modification of a skill onward, increment its `version` (for example `0.1.0` → `0.1.1`).

@@ -2,12 +2,14 @@
   "skills": [
     {
       "name": "goal-loop",
-      "version": "1",
-      "files": ["SKILL.md"]
+      "version": "0.1.0",
+      "files": [
+        "SKILL.md"
+      ]
     },
     {
       "name": "improve-seo",
-      "version": "1",
+      "version": "0.1.0",
       "files": [
         "SKILL.md",
         "references/google-search-central.md",
@@ -18,7 +20,7 @@
     },
     {
       "name": "improve-a11y",
-      "version": "1",
+      "version": "0.1.0",
       "files": [
         "SKILL.md",
         "references/wcag-22.md",
@@ -28,12 +30,30 @@
     },
     {
       "name": "teach-me",
-      "version": "1",
+      "version": "0.1.0",
       "files": [
         "SKILL.md",
         "references/reliable-sources.md",
         "references/lesson-structure.md",
         "references/saving-rules.md"
+      ]
+    },
+    {
+      "name": "pr-message",
+      "version": "0.1.0",
+      "files": [
+        "SKILL.md",
+        "references/pr-structure.md",
+        "references/git-commands.md"
+      ]
+    },
+    {
+      "name": "make-prototype",
+      "version": "0.1.0",
+      "files": [
+        "SKILL.md",
+        "references/prototype-stack.md",
+        "references/screen-patterns.md"
       ]
     }
   ]

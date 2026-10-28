@@ -50,11 +50,12 @@ Rely only on tools that are actually available in the harness.
 ## Phase 1: Planning
 
 1. Understand the goal. Convert the user's request into a concrete success condition.
-2. Search the repository for affected or related code. Start from the user's named files, failing commands, errors, symbols, tests, or nearby implementation surfaces when available.
+2. Search the repository for affected or related code. Start from the user's named files, failing commands, errors, symbols, tests, or nearby implementation surfaces when available; identify what depends on the code to be changed (callers, dependent modules, shared utilities) so the plan covers the impact, not only the visible symptom.
 3. Research the most recent available internet documentation for relevant APIs, frameworks, libraries, tools, or platform behavior. Prefer official documentation. When internet access is unavailable, say so and use local docs, lockfiles, package metadata, or installed source as the best available evidence.
-4. Ask only the clarifying questions that block a correct solution: goal, constraints, expected behavior, or missing information.
-5. Offer actionable recommendations that would improve the task outcome, such as a safer test scope, a simpler implementation, a better migration path, or a lower-risk rollout.
-6. Create the plan on the first pass through Planning. On later passes, update the existing plan using new evidence from failed tests, user feedback, or implementation findings.
+4. Consider the reasonable alternative approaches before settling on one: when more than one path fits (a fix in place, a refactor, a configuration change), weigh them briefly — effort, risk, reversibility — and pick the simplest that meets the goal. When the choice materially changes the outcome or the user's intent is unclear, present the options with a one-line trade-off each and recommend one; do not brainstorm when there is a single obvious path.
+5. Ask only the clarifying questions that block a correct solution: goal, constraints, expected behavior, or missing information.
+6. Offer actionable recommendations that would improve the task outcome, such as a safer test scope, a simpler implementation, a better migration path, or a lower-risk rollout.
+7. Create the plan on the first pass through Planning. On later passes, update the existing plan using new evidence from failed tests, user feedback, or implementation findings.
 
 A Planning pass is complete only when you can state:
 
@@ -81,7 +82,7 @@ Implementation is complete only when the smallest coherent change for the curren
 
 Use the most reliable check available for the goal.
 
-1. Run the targeted checks first, then broader checks when the risk or change scope requires it.
+1. Run the targeted checks first, then run the checks for the affected areas — and the full suite when it is quick to run — before asking for completion; compare against the baseline so a new failure in untouched code is visible as a regression, not noise.
 2. When tests pass, summarize the evidence and ask the user whether they consider the task complete.
 3. When tests fail, preserve the failing evidence as the most reliable signal of what is still wrong: analyze why they failed and return to Phase 1 with the new information.
 4. When no tests exist in the repository, ask the user directly whether the task is complete.

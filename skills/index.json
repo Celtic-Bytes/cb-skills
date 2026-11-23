@@ -55,6 +55,14 @@
         "references/prototype-stack.md",
         "references/screen-patterns.md"
       ]
+    },
+    {
+      "name": "plan-handoff",
+      "version": "0.1.0",
+      "files": [
+        "SKILL.md",
+        "references/phase-template.md"
+      ]
     }
   ]
 }

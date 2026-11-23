@@ -14,6 +14,7 @@ License: [MIT](LICENSE).
 | `teach-me` | Teach any topic from reliable sources as a short, didactic lesson, with a rule for saving it to Markdown. |
 | `pr-message` | Write a pull request title and body from the changes on the current branch. |
 | `make-prototype` | Build a throwaway clickable prototype of an app's screens: plain HTML/CSS/JS, no build step. |
+| `plan-handoff` | Use a more capable model to write a step-by-step Markdown plan that a less capable model can execute. |
 
 ## Structure
 
@@ -42,10 +43,13 @@ cb-skills/
     │   ├── SKILL.md
     │   └── references/    ← reviewer message template and git commands to
     │                         gather the branch changes
-    └── make-prototype/
+    ├── make-prototype/
+    │   ├── SKILL.md
+    │   └── references/    ← recommended stack (HTML/CSS/JS, Tailwind CDN, React CDN)
+    │                         and screen patterns, sample data, and states
+    └── plan-handoff/
         ├── SKILL.md
-        └── references/    ← recommended stack (HTML/CSS/JS, Tailwind CDN, React CDN)
-                              and screen patterns, sample data, and states
+        └── references/    ← phase template and execution gates
 ```
 
 Each skill is a folder with a `SKILL.md`. Paths inside a skill are relative to its folder. A skill's ID is determined by the path (for example `skills/goal-loop/SKILL.md` → ID `goal-loop`), not by the frontmatter.

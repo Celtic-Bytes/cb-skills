@@ -16,6 +16,10 @@ License: [MIT](LICENSE).
 | `make-prototype` | Build a throwaway clickable prototype of an app's screens: plain HTML/CSS/JS, no build step. |
 | `plan-handoff` | Use a more capable model to write a step-by-step Markdown plan that a less capable model can execute. |
 
+## Agents
+
+OpenCode agent definitions for the phased-delegation workflow: a `coordinator` primary agent that plans and reviews, and a `local-worker` subagent that executes phases on a local model. Agents are not skills — no catalog entry, no version. Installation (symlinks into `~/.config/opencode/agents/` or `.opencode/agents/`), usage, and adaptation to other harnesses are documented in [`agents/README.md`](agents/README.md).
+
 ## Structure
 
 ```
@@ -23,6 +27,10 @@ cb-skills/
 ├── AGENTS.md              ← rules for agents working in this repository
 ├── LICENSE
 ├── README.md
+├── agents/                ← canonical OpenCode agent definitions
+│   ├── README.md          ← install, usage, and harness-adaptation docs
+│   ├── coordinator.md     ← primary agent: plans phases, delegates, reviews
+│   └── local-worker.md    ← subagent: executes and self-verifies phases
 └── skills/                ← package root (local source + base of the HTTP catalog)
     ├── index.json         ← HTTP catalog (used by OpenCode)
     ├── goal-loop/

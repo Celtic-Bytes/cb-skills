@@ -4,8 +4,8 @@ Canonical OpenCode agent definitions for the phased-delegation workflow. These a
 
 | File | Mode | Role |
 | --- | --- | --- |
-| `coordinator.md` | `primary` | Plans work in phases, delegates each phase to a `local-worker` on a local model, and reviews the finished plan once. |
-| `local-worker.md` | `subagent` | Executes the assigned phases one by one, self-verifying each before moving on. Never launches further subagents or Git commits. |
+| `coordinator.md` | `primary` | Investigates the task, prepares the entire plan, delegates it to one local worker, and reviews the finished result. |
+| `local-worker.md` | `subagent` | Executes and verifies phases in order, reporting only completion or a blocker. |
 
 The coordinator's `permissions` allow it to launch `local-worker` only; both agents deny `git commit` invocations. Treat these as workflow guardrails, not a security boundary (the agents still run with the user's system permissions).
 
@@ -29,12 +29,15 @@ ln -s /path/to/cb-skills/agents/local-worker.md .opencode/agents/local-worker.md
 
 Plain `ln -s` refuses to overwrite an existing destination, so nothing is replaced automatically: if a file or link with the same name already exists there, review its content and remove it explicitly (`rm <file>`) before creating the link. Edit the canonical file in this repository; the links always see the current version. OpenCode reloads agent files on save; use `/reload` in the TUI to force a reload.
 
-To make the coordinator the default primary agent, set it in any `opencode.json` / `opencode.jsonc`:
+Set the worker's model in `opencode.json` / `opencode.jsonc`. Replace `your-local-provider/your-model` with the ID of an available local chat model that supports tools. Optionally set `default_agent` to start new sessions on the coordinator:
 
 ```jsonc
 {
   "$schema": "https://opencode.ai/config.json",
-  "default_agent": "coordinator"
+  "default_agent": "coordinator",
+  "agents": {
+    "local-worker": { "model": "your-local-provider/your-model" }
+  }
 }
 ```
 
@@ -44,14 +47,17 @@ Verify discovery with:
 opencode debug agents
 ```
 
-`coordinator` should appear with `mode: primary` and `local-worker` with `mode: subagent`.
+`coordinator` should appear with `mode: primary` and `local-worker` with `mode: subagent` and the intended local model. OpenCode otherwise inherits the parent session's model, so the coordinator treats a missing verified local model as a blocker.
 
 ## Usage
 
-Start a session on the coordinator (or select it; it is the default if configured). Pick the powerful model for the session, then request the work. The coordinator writes the plan and dispatches `local-worker` sessions with an explicit local model; you can name the local model in chat (for example "delegate this to `llama.cpp/<model>`"). Say "no subagents" to have the powerful model do the work directly.
+Start a session on the coordinator and select the powerful model. For implementation, the coordinator traces the relevant code and checks and, for a bug, records the cause or how to verify it. It writes the plan before launching one `local-worker`. Say "no subagents" to request direct implementation.
+
+For multi-phase work, the worker opens each phase only after verifying the previous one. It saves checkpoints to disk and continues without approval from the coordinator. The coordinator reviews the resulting changes after the final report, or intervenes if the worker is blocked.
 
 ## Limitations and other harnesses
 
+- Reading one phase at a time limits how much plan text is loaded. It does not reset the session's context. OpenCode's [compaction](https://opencode.ai/docs/compaction) can help with accumulated history; checkpoints retain the exact phase and verification state. Compaction summaries use the session model by default, so a global `agents.compaction.model` override can send worker summaries to a paid model.
 - The **Markdown body is portable** (it is the system prompt). The **frontmatter is OpenCode-specific**: `mode` and the `permissions` list of `{action, resource, effect}` rules are defined by OpenCode's agent format.
 - There is **no automatic cross-harness compatibility**: OpenCode does not read Claude Code agent directories, and Claude Code ignores OpenCode's `mode`/`permissions` fields.
 - To adapt these agents for **Claude Code**, write `.claude/agents/<name>.md` files with the same body plus Claude Code frontmatter: `name` and `description` (both required), and capabilities via `tools` / `disallowedTools` / `permissionMode`. The Git-commit guardrails that use OpenCode's shell-resource rules must be re-expressed there (for example a `Bash(git commit *)` deny rule in `settings.json` permissions), since Claude Code has no per-agent shell-pattern permissions.

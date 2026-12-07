@@ -1,6 +1,7 @@
-# cb-skills
+# Celticbytes SKILLS (and more)
 
 A package of portable Agent Skills. Each skill is a folder with a `SKILL.md` that works with any client that supports the format — OpenCode, VS Code/Copilot, and others.
+This package also include other tools like agents.
 
 License: [MIT](LICENSE).
 

@@ -231,5 +231,5 @@ For a project install, remove the same two names under `.opencode/agents/` inste
 
 1. Create `skills/<name>/SKILL.md` with a kebab-case ID (1–64 characters, matching the folder).
 2. Write frontmatter with a `description` (without it, the skill is not advertised to the model).
-3. Add the entry in `skills/index.json` with `version: "0.1.0"` (semver, no `v` prefix) — with the user's approval.
-4. For later modifications of an already-distributed skill, follow the rules in [`AGENTS.md`](AGENTS.md#versioning): ask the user before bumping the catalog `version`.
+3. Add the entry in `skills/index.json` with `version: "0.1.0"` (semver, no `v` prefix).
+4. When a distributed skill's catalog files or `files` list change, bump its catalog `version` as part of the change. See [`AGENTS.md`](AGENTS.md#versioning).

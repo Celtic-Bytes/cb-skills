@@ -1,8 +1,8 @@
 ---
 name: make-prototype
-description: Build a throwaway visual prototype of the screens of a project — clickable HTML pages with realistic sample data, no build step, no dependencies. Use when the user knows what the screens of an app or site should look like and wants to see them, click through them, and iterate before writing real code, or says "make a prototype", "mock up these screens", or "show me what this will look like".
+description: Build and serve a throwaway visual prototype to review app screens or compare feasible design options in the browser. Use when the user asks to make a prototype, mock up screens, or try different layouts or interactions before implementation.
 license: MIT
-compatibility: Portable Agent Skills format for VS Code/Copilot, OpenCode, and other clients that support SKILL.md. Requires file write access; a browser or screenshot tool is used when available to show the result.
+compatibility: Portable Agent Skills format for VS Code/Copilot, OpenCode, and other clients that support SKILL.md. Requires file write access and a way to run a local preview server; use a browser or screenshot tool when available.
 metadata:
   workflow: understand-build-review-loop
   domain: prototyping
@@ -10,7 +10,7 @@ metadata:
 
 # Make a Prototype
 
-Iterate toward a clickable prototype of the screens the user has in mind until one of these terminal conditions is reached:
+Iterate toward a clickable prototype of the screens or options under review until one of these terminal conditions is reached:
 
 - The user confirms the prototype reflects what they imagined and considers it finished.
 - The user explicitly cancels or changes the task.
@@ -28,53 +28,53 @@ Enter each phase only after the previous one is complete. When the user requests
 
 Maintain a concise loop state in the conversation or available memory:
 
-- Screens: the list of screens, what each shows, and the flow between them.
+- Scope: the screens or options under review and any flow needed to compare them.
 - Fidelity and style: wireframe or high fidelity, and the visual reference agreed with the user.
-- Location: the folder where the prototype lives.
+- Location and Git: the demo folder and the exact temporary ignore rule and comment added for it, if any.
+- Preview: the working URL and how to identify the server started for this demo.
 - Language: the language of the prototype's text.
 - Current phase: Understand the Screens, Build, or Review and Iterate.
 
 ## Phase 1: Understand the Screens
 
-1. Check whether a prototype folder already exists in the agreed or conventional location; when it does, read it and resume from what was built instead of starting over.
-2. Establish the screens and the flow: what each screen shows, in what order the user moves between them, and which states matter (empty, loading, error) for the screens that have them.
-3. Agree the fidelity: a fast grey wireframe to validate structure, or a high-fidelity version close to the final look. Ask for a visual reference when the user has one (a similar site, a brand style, "clean and modern"); when they do not, choose a neutral, modern look and say so.
-4. Detect the target: mobile, desktop, or both.
-5. When the prototype lives inside a project, inspect the project's stack: if it uses React, build the prototype with React from a CDN so it feels close to the final code; if it already has a design system or styling conventions, borrow them.
-6. Ask where the prototype should be saved, offering the project's `prototype/` folder as the default; confirm the location before writing anything. When there is no project, use a `prototype/` folder in the working directory.
-7. Use English for the prototype's text by default and offer the user to change the language.
+1. Use `prototype/` at the project root unless the user specifies another location. With no project, use `prototype/` in the working directory. Resume an existing demo for the same task; if the directory contains unrelated work, isolate this demo in a subfolder.
+2. Identify the decision or screens under review, the target devices, and the states that affect the decision. Include just enough navigation and surrounding UI to judge the result. Recreate a whole view or project only if the user asks for that scope.
+3. Inspect the project's stack, component and styling conventions, and data and interaction constraints. Use them to pick feasible options and an appropriate fidelity: a wireframe for structure or a closer visual match for appearance. Use the user's visual reference when supplied; otherwise use the project's styles or a neutral style if there are none.
+4. Use English for the prototype's text by default and offer the user to change the language.
 
-A pass is complete only when you can state the list of screens and flow, the fidelity and style, the confirmed location, and the text language.
+A pass is complete only when you can state the scope, the relevant constraints, the fidelity, the location, and the text language.
 
 ## Phase 2: Build
 
-Follow `references/prototype-stack.md` for the stack and `references/screen-patterns.md` for the structure. The non-negotiables:
+Before writing any demo files, protect the location from Git:
 
-1. Plain openable files only: one HTML page per screen plus a shared stylesheet and a sample-data script, all in the prototype folder. No build step, no installed dependencies, no framework setup.
-2. Use Tailwind from a CDN when it speeds up the styling; use React from a CDN only when the project uses React.
-3. Fill every screen with realistic sample data — plausible names, dates, amounts, and content; a prototype with fake-looking data is judged wrongly.
-4. Make the navigation between screens actually work with links, including the states that matter for the flow (empty, loading, error).
-5. Keep it iterable: shared styles in one place, small files, one screen per page, so any change touches one file.
-6. Give every interactive element and important content region a stable, descriptive ID, and include in the folder the numbered-badge debug script and the prototype `README.md`, so any element can be referenced precisely during iteration.
+1. Inspect the existing `.gitignore` that governs the demo location. If it already ignores the directory, preserve its rules as-is. Otherwise, if the file exists, append a directory rule anchored to that file's location (for example, `/prototype/` in the project's `.gitignore`) with an adjacent comment marking it as temporary. Leave a missing `.gitignore` alone.
+2. Check for tracked paths under the demo location and keep demo files separate from tracked work. Use [`git check-ignore`](https://git-scm.com/docs/git-check-ignore) to verify planned demo paths wherever an ignore rule is in place; recheck the actual files before handoff. Keep the demo and the temporary rule out of commits.
+3. Record the exact rule and comment added for this task, if any. When resuming, use this record to identify your own rule and avoid adding it twice.
 
-Build is complete only when every agreed screen exists, the navigation works, and the prototype can be opened in a browser without any setup.
+Follow [the stack reference](references/prototype-stack.md) and [the screen patterns](references/screen-patterns.md) to build the demo:
+
+1. Keep all demo files inside the demo folder. Use static HTML/CSS/JS with no build step or installation. Reuse styles or assets where practical and approximate project components only to the fidelity required by the decision.
+2. Use plausible sample data that matches the real project's data shape, volume, and relevant states. Each option should be implementable within the constraints found in Phase 1. Call out approximations that could affect the choice.
+3. Wire up only the navigation and interactions under review. When comparing options, give each a descriptive name and a control or link on the entry page that opens it. Use the same starting data for a fair comparison.
+4. Give important regions and controls stable, descriptive IDs. Include the numbered-badge debug script and a short prototype `README.md` so the demo can be resumed later.
+
+Build is complete only when the agreed scope is interactive and each option can be opened from the entry page.
 
 ## Phase 3: Review and Iterate
 
-1. Show the result: when the harness has a browser or screenshot tool (for example a Playwright or Chrome DevTools tool), take a screenshot of each screen and show them to the user; when it does not, tell the user how to open the prototype (serve the folder with a simple static server such as `python3 -m http.server`, or open the entry page directly).
-2. Alongside the result, list the key elements by number — interactive elements and important content regions, up to about twenty — so the user can reference them precisely ("make button 1 red"), and mention the debug mode (the `?debug=1` URL flag or the corner button) for browsing the prototype with the numbers visible.
-3. Ask how the user wants to proceed: adjust something, add or change a screen, or consider it finished.
-4. When changes are requested, apply them to the existing prototype and show the result again; when a change renumbers any element, say so explicitly in the next review so old references are never silently wrong.
-5. When the user confirms the prototype is finished, stop the loop with a short summary of the screens built and where they live.
-6. When the prototype has been used to implement the real application and the user says it served its purpose, ask whether the prototype folder can be deleted so no residue is left behind; delete it only after an explicit yes, and never on your own initiative.
+1. Always start a preview server yourself using [the serving instructions](references/prototype-stack.md#serving-and-viewing), even for a single HTML file. Before sharing, [verify the rendered preview](references/prototype-stack.md#checking-the-rendered-preview) at the entry URL and each option URL. Fix loading or rendering failures, then recheck. Leave the server running for the user.
+2. Share the verified preview as a clickable link and a copyable full URL using the [short handoff format](references/prototype-stack.md#sharing-the-preview). When there are alternatives, include their labels and direct links in the same format. Ask which option the user prefers or what to revise. Use screenshots when helpful.
+3. List the key elements by number, up to about twenty, and mention the `?debug=1` flag or corner button. When changes are requested, update the existing demo and share the working link again. Call out any changes to element numbers.
+4. On confirmation, record the accepted design or chosen option and where the demo lives. Keep the demo and its ignore protection until the selected design has been implemented and verified.
+
+## Cleanup after implementation
+
+This loop ends at design review. When a separate implementation task puts the selected design in the real application and verifies it through the normal entry point, stop the demo server. Ask whether the demo can be deleted. Once the user agrees, remove the demo files and directories created for this task, preserving unrelated work. Remove `prototype/` itself only if it is empty and was created for this demo.
+
+After the demo files are gone, remove only the temporary `.gitignore` rule and comment recorded for this task. Preserve every pre-existing rule, all unrelated changes, and any rule whose ownership is unclear. If the demo is kept or implementation is still pending, leave its ignore protection in place.
 
 ## Reliability Rules
 
 - The prototype is throwaway by design: no production-quality code, no premature abstraction, no features beyond what the screens need.
-- Touch nothing outside the prototype folder; the project's real code is never modified by this skill.
-- Keep the prototype openable without setup at every point in the loop; when a change would require a build step, do it another way.
-- When a screen cannot be represented faithfully with static files (for example a screen that depends on live data), build the closest static approximation and say what it does not show.
-
-## Portable Harness Notes
-
-Map each phase to the tools the current harness exposes (file write, terminal, browser, screenshot). The required behavior is the loop, not a specific tool name. When no browser or screenshot tool exists, the review step becomes instructions for the user to open and check the prototype themselves.
+- The only project file outside the demo that this skill may edit is the existing `.gitignore`. Keep application code and configuration out of the demo workflow.

@@ -1,12 +1,14 @@
 # Screen Patterns — Structure, Sample Data, and States
 
-How to organize a multi-screen prototype so it is easy to build, easy to navigate, and easy to change.
+How to organize a focused comparison or a multi-screen flow so it is easy to review and change.
 
 ## Folder Structure
 
+Use one entry page for a focused comparison. The following structure is for a flow that needs multiple screens:
+
 ```text
 prototype/
-├── README.md           # what this is, how to open it, and the debug mode
+├── README.md           # what this is, how to serve it, and the debug mode
 ├── index.html          # the entry page: either the first screen or a map of all screens
 ├── screen-name.html    # one page per screen, named after what it shows
 ├── styles.css          # shared styles: layout, components, theme
@@ -19,8 +21,8 @@ Rules:
 
 - One screen per file; a change to a screen touches one file.
 - All pages link the same `styles.css` and `data.js`, so the look and the data have one home.
-- The entry page (`index.html`) is where the user opens first; when the flow has a natural first screen it is that screen, otherwise it is a simple map with a link to each screen.
-- The `README.md` says what the folder is (a throwaway prototype), how to open it, and how the debug mode works; it must survive on its own for anyone who opens the folder later.
+- The entry page (`index.html`) is the first screen of a flow or a simple map. For comparisons, list the named options there and give each its own link, using a stable query parameter or separate page.
+- The `README.md` says what the folder is, how to serve it again, and how the debug mode works.
 
 ## Navigation
 
@@ -51,7 +53,7 @@ How the user and the agent point to specific elements while iterating. Without t
 
 ### The Prototype README.md
 
-- Besides what the folder is and how to open it, the `README.md` lists every screen with a link to it, so anyone who opens the folder later — or the agent resuming in a new session — sees in seconds what exists and what is missing.
+- List the screens or options with relative links so a reviewer can find them if the server address changes.
 
 ## Realistic Sample Data
 
@@ -77,7 +79,7 @@ Not every screen needs every state; build the ones the user named or the flow im
 - **Wireframe**: grey boxes, placeholder blocks, no color, no polish. The goal is structure and flow, fast.
 - **High fidelity**: real colors, spacing, typography, icons, and images (use simple colored blocks or a free placeholder service for images). The goal is "this is what the app will look like".
 
-When the fidelity is not agreed, default to a clean, neutral high-fidelity look: a system font stack, a single accent color, generous spacing, and no decorative noise.
+When the project has no style to match, use a neutral look: a system font stack, a single accent color, and consistent spacing.
 
 ## Responsive Basics
 

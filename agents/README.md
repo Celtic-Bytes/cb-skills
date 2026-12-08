@@ -47,11 +47,13 @@ Verify discovery with:
 opencode debug agents
 ```
 
-`coordinator` should appear with `mode: primary` and `local-worker` with `mode: subagent` and the intended local model. OpenCode otherwise inherits the parent session's model, so the coordinator treats a missing verified local model as a blocker.
+`coordinator` should appear with `mode: primary` and `local-worker` with `mode: subagent` and the intended local model. If the coordinator cannot verify a usable local model, it reports the configuration blocker.
 
 ## Usage
 
-Start a session on the coordinator and select the powerful model. For implementation, the coordinator traces the relevant code and checks and, for a bug, records the cause or how to verify it. It writes the plan before launching one `local-worker`. Say "no subagents" to request direct implementation.
+Start a session on the coordinator and select the powerful model. The coordinator always delegates task execution. Say “use `local-worker`” to identify the subagent up front. If you leave the choice unclear, the coordinator asks which subagent to use before investigating the task or looking up agents or models.
+
+The coordinator groups questions that require your input, including any task questions it can identify when it asks for the subagent. It follows up only when new information exposes a blocker or a decision it needs you to make. It investigates the task and writes the plan before launching one `local-worker`.
 
 For multi-phase work, the worker opens each phase only after verifying the previous one. It saves checkpoints to disk and continues without approval from the coordinator. The coordinator reviews the resulting changes after the final report, or intervenes if the worker is blocked.
 

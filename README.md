@@ -12,6 +12,7 @@ License: [MIT](LICENSE).
 | `goal-loop` | Iteratively solve programming tasks with a plan–implement–verify loop. |
 | `improve-seo` | Audit and improve the SEO of a site, component, or project, grounded in Google Search Central and Core Web Vitals. |
 | `improve-a11y` | Audit and improve accessibility against WCAG 2.2, using Lighthouse and axe-core. |
+| `improve-llamacpp-config` | Benchmark and tune one local llama.cpp model for faster generation while checking context, memory, and answer quality. |
 | `teach-me` | Teach any topic from reliable sources as a short, didactic lesson, with a rule for saving it to Markdown. |
 | `pr-message` | Write a pull request title and body from the changes on the current branch. |
 | `make-prototype` | Build a throwaway clickable prototype of an app's screens: plain HTML/CSS/JS, no build step. |
@@ -51,6 +52,9 @@ cb-skills/
     │   ├── SKILL.md
     │   └── references/    ← WCAG 2.2, common fixes, and tools (Lighthouse,
     │                         axe-core) with a manual checklist
+    ├── improve-llamacpp-config/
+    │   ├── SKILL.md
+    │   └── references/    ← discovery, benchmark protocol, and INI preset template
     ├── teach-me/
     │   ├── SKILL.md
     │   └── references/    ← reliable-source hierarchy, didactic lesson

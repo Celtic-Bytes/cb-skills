@@ -29,6 +29,17 @@
       ]
     },
     {
+      "name": "improve-llamacpp-config",
+      "version": "0.1.0",
+      "files": [
+        "SKILL.md",
+        "references/discovery.md",
+        "references/benchmark.md",
+        "references/presets.md",
+        "references/model-preset.ini"
+      ]
+    },
+    {
       "name": "teach-me",
       "version": "0.1.0",
       "files": [

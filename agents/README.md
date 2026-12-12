@@ -51,7 +51,7 @@ opencode debug agents
 
 ## Usage
 
-Start a session on the coordinator and select the powerful model. The coordinator always delegates to `local-worker`. Specify the worker model by name or description, for example “use Qwen 4 35B.” The coordinator looks for the best available match it can use and proceeds without confirmation when the match is clear. It asks which model to use only if you haven't specified one.
+Start a session on the coordinator and select its model. For `local-worker`, your explicit choice (for example, “use Qwen 4 35B”) takes precedence over the worker's configured default. The coordinator checks that default before asking and asks only when neither source specifies a model. If it cannot check the configuration or use the selected model, it reports the blocker instead of falling back to the session model.
 
 The coordinator groups questions that require your input, including any task questions it can identify when it asks for the model. It follows up only when new information exposes a blocker or a decision it needs you to make. It investigates the task and writes the plan before launching one `local-worker`.
 

@@ -193,7 +193,39 @@ For other harnesses, the directories below are **adaptation targets**, not drop-
 
 `~` is your home directory; project paths are relative to the root of the project you want to use the agents in. (VS Code's Local harness — deprecated — stores user-level agents in VS Code profile storage instead of a folder.)
 
-After installing in OpenCode, set `agents.local-worker.model` in `opencode.json` / `opencode.jsonc` to an available local chat model that supports tools (the worker otherwise inherits the session model), and optionally set `default_agent` to `coordinator`. Verify discovery with `opencode debug agents` — `coordinator` should appear as `primary` and `local-worker` as `subagent`; use `/reload` in the TUI if changes are not picked up. Config details and usage: [`agents/README.md`](agents/README.md#installation-opencode-v2).
+#### Default model for `local-worker`
+
+> Optional: `coordinator` uses the worker model you request, then the default configured for `local-worker`. It asks which model to use only when neither is set.
+
+After installing, set the worker's model in `opencode.json` / `opencode.jsonc`: the global file (`~/.config/opencode/`, or `$XDG_CONFIG_HOME/opencode/` when set) applies to every project; the project's own `opencode.json` / `opencode.jsonc` (or `.opencode/opencode.json`) applies to a single project. Merge the entries into existing settings rather than replacing the file. Use the `provider/model` ID of a local chat model that supports tools — without a configured model, the subagent inherits the session model. For a local llama.cpp server, register the provider and its model, then point the agent at it:
+
+```jsonc
+{
+  "$schema": "https://opencode.ai/config.json",
+  "skills": [
+    // ... existing skill entries
+  ],
+  "agents": {
+    "local-worker": {
+      "model": "llama.cpp/qwen4-35b-vision"
+    }
+  },
+  "providers": {
+    "llama.cpp": {
+      // ... existing provider settings
+      "models": {
+        "qwen4-35b-vision": {
+          // ... existing model settings
+        }
+      }
+    }
+  }
+}
+```
+
+If the provider and model are already registered under these IDs, only the `agents.local-worker` entry is needed. Optionally set `default_agent` to `coordinator` to start new sessions on the coordinator.
+
+Verify discovery with `opencode debug agents` — `coordinator` should appear as `primary` and `local-worker` as `subagent`; use `/reload` in the TUI if changes are not picked up. Config details and usage: [`agents/README.md`](agents/README.md#installation-opencode-v2).
 
 ## Updating
 

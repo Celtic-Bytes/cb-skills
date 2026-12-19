@@ -1,5 +1,5 @@
 ---
-name: improve-a11y
+name: cb-improve-a11y
 description: Analyze and improve the accessibility of a web site by URL, a single component, or an entire project. Baseline audit with Lighthouse or axe-core, a plan grounded in WCAG 2.2, and implementation with a risk gate. Use when the user asks to improve accessibility, fix a11y or WCAG issues, audit screen reader or keyboard support, fix contrast or ARIA problems, or make a site usable for everyone.
 license: MIT
 compatibility: Portable Agent Skills format for VS Code/Copilot, OpenCode, and other clients that support SKILL.md. Requires repository or URL access; browser, Lighthouse, axe-core, or network tools are used when available.

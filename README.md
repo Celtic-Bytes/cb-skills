@@ -9,14 +9,16 @@ License: [MIT](LICENSE).
 
 | Skill | What it does |
 | --- | --- |
-| `goal-loop` | Iteratively solve programming tasks with a plan–implement–verify loop. |
-| `improve-seo` | Audit and improve the SEO of a site, component, or project, grounded in Google Search Central and Core Web Vitals. |
-| `improve-a11y` | Audit and improve accessibility against WCAG 2.2, using Lighthouse and axe-core. |
-| `improve-llamacpp-config` | Benchmark and tune one local llama.cpp model for faster generation while checking context, memory, and answer quality. |
-| `teach-me` | Teach any topic from reliable sources as a short, didactic lesson, with a rule for saving it to Markdown. |
-| `pr-message` | Write a pull request title and body from the changes on the current branch. |
-| `make-prototype` | Build a throwaway clickable prototype of an app's screens: plain HTML/CSS/JS, no build step. |
-| `plan-handoff` | Use a more capable model to write a step-by-step Markdown plan that a less capable model can execute. |
+| `cb-goal-loop` | Iteratively solve programming tasks with a plan–implement–verify loop. |
+| `cb-improve-seo` | Audit and improve the SEO of a site, component, or project, grounded in Google Search Central and Core Web Vitals. |
+| `cb-improve-a11y` | Audit and improve accessibility against WCAG 2.2, using Lighthouse and axe-core. |
+| `cb-improve-llamacpp-config` | Benchmark and tune one local llama.cpp model for faster generation while checking context, memory, and answer quality. |
+| `cb-teach-me` | Teach any topic from reliable sources as a short, didactic lesson, with a rule for saving it to Markdown. |
+| `cb-pr-message` | Write a pull request title and body from the changes on the current branch. |
+| `cb-make-prototype` | Build a throwaway clickable prototype of an app's screens: plain HTML/CSS/JS, no build step. |
+| `cb-plan-handoff` | Use a more capable model to write a step-by-step Markdown plan that a less capable model can execute. |
+
+In OpenCode, type `@cb-` in the prompt to find the package's skills, or mention one directly, such as `@cb-improve-seo`.
 
 ## Agents
 
@@ -42,37 +44,37 @@ cb-skills/
 │   └── local-worker.md    ← subagent: executes and self-verifies phases
 └── skills/                ← package root (local source + base of the HTTP catalog)
     ├── index.json         ← HTTP catalog (used by OpenCode)
-    ├── goal-loop/
+    ├── cb-goal-loop/
     │   └── SKILL.md
-    ├── improve-seo/
+    ├── cb-improve-seo/
     │   ├── SKILL.md
     │   └── references/    ← Google Search Central, Core Web Vitals, structured
     │                         data, and audit tooling guides
-    ├── improve-a11y/
+    ├── cb-improve-a11y/
     │   ├── SKILL.md
     │   └── references/    ← WCAG 2.2, common fixes, and tools (Lighthouse,
     │                         axe-core) with a manual checklist
-    ├── improve-llamacpp-config/
+    ├── cb-improve-llamacpp-config/
     │   ├── SKILL.md
     │   └── references/    ← discovery, benchmark protocol, and INI preset template
-    ├── teach-me/
+    ├── cb-teach-me/
     │   ├── SKILL.md
     │   └── references/    ← reliable-source hierarchy, didactic lesson
     │                         structure, and Markdown saving rules
-    ├── pr-message/
+    ├── cb-pr-message/
     │   ├── SKILL.md
     │   └── references/    ← reviewer message template and git commands to
     │                         gather the branch changes
-    ├── make-prototype/
+    ├── cb-make-prototype/
     │   ├── SKILL.md
     │   └── references/    ← recommended stack (HTML/CSS/JS, Tailwind CDN, React CDN)
     │                         and screen patterns, sample data, and states
-    └── plan-handoff/
+    └── cb-plan-handoff/
         ├── SKILL.md
         └── references/    ← phase template and execution gates
 ```
 
-Each skill is a folder with a `SKILL.md`. Paths inside a skill are relative to its folder. A skill's ID is determined by the path (for example `skills/goal-loop/SKILL.md` → ID `goal-loop`), not by the frontmatter.
+Each skill is a folder with a `SKILL.md`. Paths inside a skill are relative to its folder. The folder and the frontmatter `name` both use the same ID (for example `skills/cb-goal-loop/SKILL.md` → `cb-goal-loop`).
 
 ## Installation
 
@@ -91,7 +93,7 @@ npx skills add Celtic-Bytes/cd-skills --agent opencode --skill '*' --yes
 #### Install one skill
 
 ```sh
-npx skills add Celtic-Bytes/cd-skills --agent opencode --skill goal-loop --yes
+npx skills add Celtic-Bytes/cd-skills --agent opencode --skill cb-goal-loop --yes
 ```
 
 #### Manual installation
@@ -105,9 +107,9 @@ Works with any client that reads the Agent Skills format. First get the source: 
 | GitHub Copilot (VS Code with the Copilot harness, and Copilot CLI) | `.github/skills/` | `~/.copilot/skills/` | [VS Code — Skill locations](https://code.visualstudio.com/docs/agents/reference/agent-skills-reference#skill-locations) · [Copilot CLI — Add skills](https://docs.github.com/en/copilot/how-tos/copilot-cli/customize-copilot/add-skills) |
 | Codex | `.agents/skills/` | `~/.agents/skills/` | [Codex — Where Codex loads local skills](https://learn.chatgpt.com/docs/build-skills#where-codex-loads-local-skills) |
 
-`~` is your home directory; project paths are relative to the root of the project you want to use the skills in. When `XDG_CONFIG_HOME` is set, OpenCode uses `$XDG_CONFIG_HOME/opencode/` instead of `~/.config/opencode/` for the personal path — the same applies to the agents table below. If the destination folder does not exist yet, create it. A full example for a project install: `.github/skills/goal-loop/SKILL.md`.
+`~` is your home directory; project paths are relative to the root of the project you want to use the skills in. When `XDG_CONFIG_HOME` is set, OpenCode uses `$XDG_CONFIG_HOME/opencode/` instead of `~/.config/opencode/` for the personal path — the same applies to the agents table below. If the destination folder does not exist yet, create it. A full example for a project install: `.github/skills/cb-goal-loop/SKILL.md`.
 
-- Install every folder under `skills/` for all skills, or just one folder (e.g., `goal-loop/`) for a single skill.
+- Install every folder under `skills/` for all skills, or just one folder (e.g., `cb-goal-loop/`) for a single skill.
 - Copy each folder intact — `SKILL.md` plus `references/` and any supporting files — so its internal paths stay valid, and leave unrelated files in the destination alone.
 - Avoid duplicate installs: one copy per client is enough; the same skill installed twice for one client (e.g., in both the project and the personal directory) can conflict.
 
@@ -231,6 +233,8 @@ Verify discovery with `opencode debug agents` — `coordinator` should appear as
 
 ### Skills
 
+**Migrating to `cb-` IDs:** Update any prompts or configuration that refer to the old IDs. If you installed with the `skills` CLI or copied or linked individual folders, install the prefixed skills and remove the old copies or links from the same scope. A configured checkout directory or HTTP catalog URL can stay as is; it exposes the new IDs when its contents are updated.
+
 - **CLI**: `npx skills update --project --source Celtic-Bytes/cd-skills` (use `--global` instead of `--project` for a global install); `npx skills check` reports available updates without installing. An update refreshes the installed skills but does not add skills published after your install — re-run the add-all command above if you want those.
 - **Manual**: refresh the same folders from a newer checkout or ZIP, keeping each skill's `references/` and any local edits. If you linked to a local checkout, update that checkout (`git -C "$HOME/cd-skills" pull --ff-only`, adjusting the path if your checkout lives elsewhere) and the links serve the new files.
 - **HTTP catalog**: nothing to reinstall — OpenCode follows the catalog. It caches downloaded files and refreshes a skill when its `version` in `index.json` changes upstream; if a skill looks stale, check whether the catalog carries a new `version` (a cache question) before suspecting the source. The `version` exists only to invalidate that cache — it is not a runtime requirement of the skill.
@@ -248,7 +252,7 @@ Never move one agent to a different revision than the other.
 
 ### Skills
 
-- **CLI**: one skill — `npx skills remove goal-loop`; everything installed from this repository — `npx skills remove Celtic-Bytes/cd-skills` (it removes only skills from that source). Add `--global` for a global install. Avoid `--all`: it strips lock-tracked skills from every agent, not just this repository.
+- **CLI**: one skill — `npx skills remove cb-goal-loop`; everything installed from this repository — `npx skills remove Celtic-Bytes/cd-skills` (it removes only skills from that source). Add `--global` for a global install. Avoid `--all`: it strips lock-tracked skills from every agent, not just this repository.
 - **Manual**: delete only the skill folders or links you installed at the destination. With symlinks, `rm` the link itself, never the folder it points to.
 - **Config source**: if you added a local path or the HTTP URL to the `skills` array, remove only that entry.
 
@@ -265,7 +269,7 @@ For a project install, remove the same two names under `.opencode/agents/` inste
 
 ## Adding a new skill
 
-1. Create `skills/<name>/SKILL.md` with a kebab-case ID (1–64 characters, matching the folder).
-2. Write frontmatter with a `description` (without it, the skill is not advertised to the model).
+1. Create `skills/<name>/SKILL.md` with a `cb-`-prefixed kebab-case ID (1–64 characters, matching the folder).
+2. Write frontmatter with a matching `name` and a `description` (without a description, the skill is not advertised to the model).
 3. Add the entry in `skills/index.json` with `version: "0.1.0"` (semver, no `v` prefix).
-4. When a distributed skill's catalog files or `files` list change, bump its catalog `version` as part of the change. See [`AGENTS.md`](AGENTS.md#versioning).
+4. Add the skill to the table and tree above. When a distributed skill's catalog files or `files` list change, bump its catalog `version` as part of the change. See [`AGENTS.md`](AGENTS.md#versioning).

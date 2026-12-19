@@ -1,5 +1,5 @@
 ---
-name: goal-loop
+name: cb-goal-loop
 description: Implement and verify a concrete coding task in a plan–implement–verify loop. Use when the user asks to build, fix, refactor, or test code and deliver a validated result.
 license: MIT
 metadata:

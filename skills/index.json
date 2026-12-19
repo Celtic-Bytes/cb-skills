@@ -1,15 +1,15 @@
 {
   "skills": [
     {
-      "name": "goal-loop",
-      "version": "0.2.0",
+      "name": "cb-goal-loop",
+      "version": "0.3.0",
       "files": [
         "SKILL.md"
       ]
     },
     {
-      "name": "improve-seo",
-      "version": "0.1.0",
+      "name": "cb-improve-seo",
+      "version": "0.2.0",
       "files": [
         "SKILL.md",
         "references/google-search-central.md",
@@ -19,8 +19,8 @@
       ]
     },
     {
-      "name": "improve-a11y",
-      "version": "0.1.0",
+      "name": "cb-improve-a11y",
+      "version": "0.2.0",
       "files": [
         "SKILL.md",
         "references/wcag-22.md",
@@ -29,8 +29,8 @@
       ]
     },
     {
-      "name": "improve-llamacpp-config",
-      "version": "0.1.0",
+      "name": "cb-improve-llamacpp-config",
+      "version": "0.2.0",
       "files": [
         "SKILL.md",
         "references/discovery.md",
@@ -40,8 +40,8 @@
       ]
     },
     {
-      "name": "teach-me",
-      "version": "0.1.0",
+      "name": "cb-teach-me",
+      "version": "0.2.0",
       "files": [
         "SKILL.md",
         "references/reliable-sources.md",
@@ -50,8 +50,8 @@
       ]
     },
     {
-      "name": "pr-message",
-      "version": "0.1.0",
+      "name": "cb-pr-message",
+      "version": "0.2.0",
       "files": [
         "SKILL.md",
         "references/pr-structure.md",
@@ -59,8 +59,8 @@
       ]
     },
     {
-      "name": "make-prototype",
-      "version": "0.2.0",
+      "name": "cb-make-prototype",
+      "version": "0.3.0",
       "files": [
         "SKILL.md",
         "references/prototype-stack.md",
@@ -68,8 +68,8 @@
       ]
     },
     {
-      "name": "plan-handoff",
-      "version": "0.1.0",
+      "name": "cb-plan-handoff",
+      "version": "0.2.0",
       "files": [
         "SKILL.md",
         "references/phase-template.md"

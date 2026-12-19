@@ -1,5 +1,5 @@
 ---
-name: improve-seo
+name: cb-improve-seo
 description: Analyze and improve the SEO of a web site by URL, a single component, or an entire project. Baseline audit with Lighthouse, a plan grounded in Google Search Central and Core Web Vitals, and implementation with a risk gate. Use when the user asks to improve SEO, audit a site, fix Core Web Vitals, optimize meta tags or structured data, or boost search rankings.
 license: MIT
 compatibility: Portable Agent Skills format for VS Code/Copilot, OpenCode, and other clients that support SKILL.md. Requires repository or URL access; browser, Lighthouse, or network tools are used when available.

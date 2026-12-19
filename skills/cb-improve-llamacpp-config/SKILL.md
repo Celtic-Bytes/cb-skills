@@ -1,5 +1,5 @@
 ---
-name: improve-llamacpp-config
+name: cb-improve-llamacpp-config
 description: Benchmark and tune one local llama.cpp model to maximize generation tokens per second within the user's context, memory, and answer-quality requirements. Use when configuring a new GGUF model, tuning a llama-server INI preset, or investigating slow llama.cpp inference.
 license: MIT
 compatibility: Requires local file and process access and an installed llama.cpp build on the inference host. Use an HTTP client for server tests and web access for model cards when available.

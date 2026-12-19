@@ -1,5 +1,5 @@
 ---
-name: plan-handoff
+name: cb-plan-handoff
 description: Prepare a Markdown execution plan for a separate agent with a limited context window. Use when the user wants a task or bug fix researched and broken into verified phases for another agent to execute, without implementing it now.
 license: MIT
 compatibility: Portable Agent Skills format. Uses project navigation and documentation tools when available; no specific indexer or MCP server is required.

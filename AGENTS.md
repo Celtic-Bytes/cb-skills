@@ -19,6 +19,7 @@ Rules for any agent working in this repository (the `cb-skills` package).
 ## Skills
 
 - Skills are written in English, for any user: no personal paths, vaults, agents, or configurations inside skill files.
+- Use a `cb-`-prefixed kebab-case ID for each skill, matching its directory, frontmatter `name`, and HTTP catalog entry.
 - Each skill follows the shared pattern: a `SKILL.md` with the loop contract and a `references/` folder anchored to primary sources.
 - Keep skills portable across OpenCode, Claude Code, Codex, and GitHub Copilot. Use standard Agent Skills frontmatter and relative links to bundled resources. Describe the required behavior in terms of capabilities; make harness-specific tool names optional examples and give a practical fallback when a capability is unavailable.
 - Verify changed skills in the available harnesses and report any compatibility checks you could not run.

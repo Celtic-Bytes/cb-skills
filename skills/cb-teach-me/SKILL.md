@@ -1,5 +1,5 @@
 ---
-name: teach-me
+name: cb-teach-me
 description: Teach the user about any topic — a framework, a language, a tool, a hobby, a pastime, a concept. Researches official or trustworthy sources, then delivers a short, simple, didactic lesson with code examples where relevant, plain-language explanations of jargon, and proactive warnings about pitfalls. Use when the user asks to be taught or explained something, says "teach me X", "learn about X", "how does X work", or "what is X", or wants to study a subject quickly.
 license: MIT
 compatibility: Portable Agent Skills format for VS Code/Copilot, OpenCode, and other clients that support SKILL.md. Requires web search or fetch access for research and file read/write access for saving lessons; when either is unavailable, the skill states that and degrades gracefully.

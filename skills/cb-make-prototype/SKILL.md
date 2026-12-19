@@ -1,5 +1,5 @@
 ---
-name: make-prototype
+name: cb-make-prototype
 description: Build and serve a throwaway visual prototype to review app screens or compare feasible design options in the browser. Use when the user asks to make a prototype, mock up screens, or try different layouts or interactions before implementation.
 license: MIT
 compatibility: Portable Agent Skills format for VS Code/Copilot, OpenCode, and other clients that support SKILL.md. Requires file write access and a way to run a local preview server; use a browser or screenshot tool when available.

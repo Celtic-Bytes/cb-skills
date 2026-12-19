@@ -1,5 +1,5 @@
 ---
-name: pr-message
+name: cb-pr-message
 description: Write a clear, concise pull request title and body from the changes on the current branch. Gathers the diff against the base branch with git, summarizes what changed and why for the reviewer, and iterates on the draft. Use when the user asks to write or summarize a PR message, create a pull request description, or generate text for a merge request.
 license: MIT
 compatibility: Portable Agent Skills format for VS Code/Copilot, OpenCode, and other clients that support SKILL.md. Requires git in a repository with a base branch to compare against; the gh CLI or any PR host is used only when available.

@@ -68,6 +68,16 @@
       ]
     },
     {
+      "name": "cb-app-screenshots",
+      "version": "0.1.0",
+      "files": [
+        "SKILL.md",
+        "references/capture.md",
+        "references/tooling.md",
+        "scripts/frame.py"
+      ]
+    },
+    {
       "name": "cb-plan-handoff",
       "version": "0.2.0",
       "files": [

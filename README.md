@@ -16,6 +16,7 @@ License: [MIT](LICENSE).
 | `cb-teach-me` | Teach any topic from reliable sources as a short, didactic lesson, with a rule for saving it to Markdown. |
 | `cb-pr-message` | Write a pull request title and body from the changes on the current branch. |
 | `cb-make-prototype` | Build a throwaway clickable prototype of an app's screens: plain HTML/CSS/JS, no build step. |
+| `cb-app-screenshots` | Frame real product captures locally, verify every visible pixel and review before publishing. |
 | `cb-plan-handoff` | Use a more capable model to write a step-by-step Markdown plan that a less capable model can execute. |
 
 In OpenCode, type `@cb-` in the prompt to find the package's skills, or mention one directly, such as `@cb-improve-seo`.
@@ -69,6 +70,10 @@ cb-skills/
     │   ├── SKILL.md
     │   └── references/    ← recommended stack (HTML/CSS/JS, Tailwind CDN, React CDN)
     │                         and screen patterns, sample data, and states
+    ├── cb-app-screenshots/
+    │   ├── SKILL.md
+    │   ├── references/    ← capture, privacy and tool verification
+    │   └── scripts/       ← local PNG framing and pixel checks
     └── cb-plan-handoff/
         ├── SKILL.md
         └── references/    ← phase template and execution gates

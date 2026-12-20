@@ -1,6 +1,6 @@
 # Agents
 
-Canonical OpenCode agent definitions for the phased-delegation workflow. These are **agents, not skills**: they are named assistant profiles (system prompt + mode + permissions) that OpenCode runs, not task folders the model loads on demand. They have no `index.json` entry and no version — see the repository `AGENTS.md` for the rules that apply to skills only.
+Canonical OpenCode agent definitions for the phased-delegation workflow. These are **agents, not skills**: they are named assistant profiles (system prompt + mode + permissions) that OpenCode runs, not task folders the model loads on demand. They have no `index.json` entry and the `skills` CLI does not manage them — see the repository `AGENTS.md` for the rules that apply to skills only. The pair shares a single version, [`VERSION`](VERSION), with its history in [`CHANGELOG.md`](CHANGELOG.md).
 
 | File | Mode | Role |
 | --- | --- | --- |
@@ -8,6 +8,12 @@ Canonical OpenCode agent definitions for the phased-delegation workflow. These a
 | `local-worker.md` | `subagent` | Executes and verifies phases in order, reporting only completion or a blocker. |
 
 The coordinator's `permissions` allow it to launch `local-worker` only; both agents deny `git commit` invocations. Treat these as workflow guardrails, not a security boundary (the agents still run with the user's system permissions).
+
+## Versioning
+
+The pair shares one version: [`VERSION`](VERSION) holds a single semver line (no `v` prefix) and [`CHANGELOG.md`](CHANGELOG.md) records its history. The Markdown agent format has no native version — this is a repository convention for maintenance, and the agents run with or without these files. Bump only when the agents' behavior changes — prompt text or profile settings such as `permissions`: a patch for fixes, a minor for features at any version and for breaking changes below 1.0, a major for breaking changes from 1.0 on; documentation-only changes never bump. The maintainer may optionally tag `agents-vX.Y.Z`. The repository [`AGENTS.md`](../AGENTS.md) owns the authoritative rules.
+
+`VERSION` and `CHANGELOG.md` stay in the source repository — never copy or link them into an agent discovery directory (`~/.config/opencode/agents/`, or `.opencode/agents/` per project), where OpenCode would discover every Markdown file there as another agent. Only `coordinator.md` and `local-worker.md` are needed at runtime. The repository [README](../README.md#agents-opencode-v2) documents verifying an installed pair against its versioned source (manual copies especially): verify both files against the same source, then read the version from `agents/VERSION`; a mixed, customized, or unverified install has an unknown version.
 
 ## Installation (OpenCode V2)
 
@@ -27,7 +33,7 @@ ln -s /path/to/cb-skills/agents/coordinator.md .opencode/agents/coordinator.md
 ln -s /path/to/cb-skills/agents/local-worker.md .opencode/agents/local-worker.md
 ```
 
-Plain `ln -s` refuses to overwrite an existing destination, so nothing is replaced automatically: if a file or link with the same name already exists there, review its content and remove it explicitly (`rm <file>`) before creating the link. Edit the canonical file in this repository; the links always see the current version. OpenCode reloads agent files on save; use `/reload` in the TUI to force a reload.
+Plain `ln -s` refuses to overwrite an existing destination. If a file or link with the same name already exists, review it first. Changes to symlink targets may go unnoticed by a running service. Follow the [update and reload checks](../README.md#agents-opencode) after changing either profile.
 
 Set the worker's model in `opencode.json` / `opencode.jsonc`. Replace `your-local-provider/your-model` with the ID of an available local chat model that supports tools. Optionally set `default_agent` to start new sessions on the coordinator:
 
@@ -55,7 +61,7 @@ Start a session on the coordinator and select its model. For `local-worker`, you
 
 The coordinator groups questions that require your input, including any task questions it can identify when it asks for the model. It follows up only when new information exposes a blocker or a decision it needs you to make. It investigates the task and writes the plan before launching one `local-worker`.
 
-For multi-phase work, the worker opens each phase only after verifying the previous one. It saves checkpoints to disk and continues without approval from the coordinator. The coordinator reviews the resulting changes after the final report, or intervenes if the worker is blocked.
+For multi-phase work, the worker may preview later phase files to understand dependencies, but it executes only the current phase, and only after verifying the previous one. It saves checkpoints to disk and continues without approval from the coordinator. The coordinator independently reviews the accumulated result on every delivery — each `COMPLETE`, including after a correction — verifying the checks itself, and intervenes if the worker is blocked.
 
 ## Limitations and other harnesses
 

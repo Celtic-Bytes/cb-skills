@@ -23,7 +23,7 @@ In OpenCode, type `@cb-` in the prompt to find the package's skills, or mention 
 
 ## Agents
 
-OpenCode agent definitions for the phased-delegation workflow. Get one checkout or ZIP of this repository and install, update, and remove both agents together — they are one unit. They are OpenCode agent profiles, not skills: no catalog entry, no version, and the `skills` CLI does not manage them.
+OpenCode agent definitions for the phased-delegation workflow. Get one checkout or ZIP of this repository and install, update, and remove both agents together — they are one unit. They are OpenCode agent profiles, not skills: no catalog entry, and the `skills` CLI does not manage them. The pair shares a single version, [`agents/VERSION`](agents/VERSION), with its history in [`agents/CHANGELOG.md`](agents/CHANGELOG.md).
 
 | Agent | What it does | Pair dependency |
 | --- | --- | --- |
@@ -41,6 +41,8 @@ cb-skills/
 ├── README.md
 ├── agents/                ← canonical OpenCode agent definitions
 │   ├── README.md          ← install, usage, and harness-adaptation docs
+│   ├── VERSION            ← shared semver of the agent pair
+│   ├── CHANGELOG.md       ← version history of the agent pair
 │   ├── coordinator.md     ← primary agent: plans phases, delegates, reviews
 │   └── local-worker.md    ← subagent: executes and self-verifies phases
 └── skills/                ← package root (local source + base of the HTTP catalog)
@@ -187,7 +189,22 @@ The sequence is not transactional: if an unexpected failure leaves a link behind
 
 #### Method 2 — Manual download/copy
 
-On GitHub, choose **Code** → **Download ZIP** and extract it, or use any checkout of this repository. Both files must come from the same version: the same ZIP, checkout, or commit. Before copying, check that neither `coordinator.md` nor `local-worker.md` exists at the destination shown in the OpenCode row of the table below: unlike `ln -s`, `cp` overwrites silently. If either name is taken, use the other scope or resolve the conflict yourself. Then copy `agents/coordinator.md` and `agents/local-worker.md` — exact names, unmodified — into the destination. Copying the pair verbatim is an OpenCode-only option.
+On GitHub, choose **Code** → **Download ZIP** and extract it, or use any checkout of this repository. Both files must come from the same version: the same ZIP, checkout, or commit. Before copying, check that neither `coordinator.md` nor `local-worker.md` exists at the destination shown in the OpenCode row of the table below: unlike `ln -s`, `cp` overwrites silently. If either name is taken, use the other scope or resolve the conflict yourself. Then copy `agents/coordinator.md` and `agents/local-worker.md` — exact names, unmodified — into the destination. Copy only these two files: `VERSION` and `CHANGELOG.md` stay in the source repository, and no other Markdown goes into the discovery directory — OpenCode would discover any extra file there as another agent. Copying the pair verbatim is an OpenCode-only option.
+
+After installation, compare both profiles with a trusted ZIP or clean checkout of the expected revision. For symlinks, use a separate reference copy: comparing a link with its own target cannot detect local edits. Adjust `src` and `dest` for your installation:
+
+```sh
+src="/path/to/reference/agents"
+dest="${XDG_CONFIG_HOME:-$HOME/.config}/opencode/agents"  # or .opencode/agents for a project install
+
+cmp "$src/coordinator.md" "$dest/coordinator.md" &&
+  cmp "$src/local-worker.md" "$dest/local-worker.md" &&
+  version=$(cat "$src/VERSION") &&
+  [ -n "$version" ] &&
+  printf 'Verified agent pair: %s\n' "$version"
+```
+
+If either profile differs or the reference version is missing, treat the installed version as unknown. The profiles still work without version metadata.
 
 For other harnesses, the directories below are **adaptation targets**, not drop-in destinations: agent formats, permission models, and security boundaries differ, and no equivalent coordination or guardrails are promised. Never copy the OpenCode pair there verbatim; derive adapted files from the canonical bodies, keep both roles, and review the allowed tools and delegation rules before use.
 
@@ -248,10 +265,10 @@ Verify discovery with `opencode debug agents` — `coordinator` should appear as
 
 Update both agents together:
 
-- **Symlink install**: update the checkout you installed from (e.g., `git -C "$HOME/cd-skills" pull --ff-only`); both links immediately serve the new content.
-- **Copy install**: fetch both files again from the same revision (the same ZIP or checkout) and replace both together. Back up local edits first — replacing a copy discards them.
+- **Symlink install**: update the checkout you installed from (e.g., `git -C "$HOME/cd-skills" pull --ff-only`). Both links reflect the new files, but a running OpenCode service can miss changes to their targets.
+- **Copy install**: fetch both files again from the same revision (the same ZIP or checkout) and replace both together. Back up local edits first — replacing a copy discards them. Afterwards, run the verification example from Method 2 above against the new source; an unverified or mixed install has an unknown version.
 
-Never move one agent to a different revision than the other.
+Keep both agents on the same revision. After updating, check the loaded prompts with `opencode debug agents`. If they still show the previous instructions, finish any pending permission requests or forms first, then use `/reload` in the TUI and check again. Reloading affects all loaded workspaces.
 
 ## Uninstalling
 
